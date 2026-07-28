@@ -1,0 +1,61 @@
+# PulseBoard - Next.js App Router Teaching Project
+
+Production-style SaaS dashboard sample that demonstrates core and advanced Next.js concepts using TypeScript + Tailwind CSS.
+
+## Architecture decisions
+
+- App Router with route groups:
+  - `(marketing)` for public pages (`/home`, `/blog`, `/internals`)
+  - `(auth)` for login page
+  - `(dashboard)` for protected product dashboard
+- API backend lives inside the same app under `src/app/api/*` using route handlers.
+- Mock DB (`src/lib/mock-db.ts`) keeps the demo self-contained; easy to swap for a real DB layer.
+- Middleware handles auth redirects centrally for protected routes.
+
+## Rendering strategy choices
+
+- **SSR (dynamic)**: `src/app/(dashboard)/dashboard/page.tsx` uses `dynamic = "force-dynamic"` for request-time rendering.
+- **SSG**: `src/app/(marketing)/blog/page.tsx` uses static generation for predictable content.
+- **ISR**: `src/app/(marketing)/blog/[slug]/page.tsx` and `src/app/(dashboard)/dashboard/products/page.tsx` revalidate periodically.
+- **CSR**: `src/components/dashboard/stats-live.tsx` fetches client-side after hydration.
+
+## Build internals quick guide
+
+- `next build` creates optimized server/client bundles and route manifests.
+- `.next/` includes server output, client chunks, and prerender artifacts.
+- Tree shaking removes unused imports from production bundles.
+- Route-based splitting ensures users download only JS for visited routes.
+
+## State management strategy
+
+- `AppProviders` uses React Context for app-wide session state.
+- Keep state local by default; lift to context only when distant components share it.
+- React Query handles **server-state** (API data), while Context handles lightweight app UI/session state.
+
+## React Query + Axios integration
+
+- `src/lib/http-client.ts`: centralized Axios instance.
+- `src/components/providers/query-provider.tsx`: wraps app with `QueryClientProvider`.
+- `src/hooks/use-stats-query.ts`: query hook for live stats.
+- `src/hooks/use-products-query.ts`: query + mutation hooks for products.
+- `src/components/dashboard/products-client-manager.tsx`: client CRUD demo with invalidation.
+
+## Deployment notes
+
+- **Vercel**: easiest deployment path with first-class Next.js support.
+- **Self-hosted**: run `npm run build && npm run start` in a Node environment.
+- Store secrets in environment variables (`process.env.*`), never in source code.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+Demo credentials:
+
+- `admin@pulseboard.dev`
+- `password123`
