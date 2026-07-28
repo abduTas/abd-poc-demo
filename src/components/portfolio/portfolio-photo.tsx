@@ -7,7 +7,12 @@ type PortfolioPhotoProps = {
   priority?: boolean;
 };
 
-export function PortfolioPhoto({ src, alt, className = "", priority = false }: PortfolioPhotoProps) {
+export function PortfolioPhoto({
+  src,
+  alt,
+  className = "",
+  priority = false,
+}: PortfolioPhotoProps) {
   return (
     <div className={`relative ${className}`}>
       <div className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-emerald-500/30 to-cyan-500/20 blur-2xl" />

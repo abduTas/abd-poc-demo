@@ -16,10 +16,9 @@ describe("useDebounce", () => {
   });
 
   it("debounces value updates", () => {
-    const { result, rerender } = renderHook(
-      ({ value, delay }) => useDebounce(value, delay),
-      { initialProps: { value: "a", delay: 300 } },
-    );
+    const { result, rerender } = renderHook(({ value, delay }) => useDebounce(value, delay), {
+      initialProps: { value: "a", delay: 300 },
+    });
 
     rerender({ value: "ab", delay: 300 });
     expect(result.current).toBe("a");
@@ -36,10 +35,9 @@ describe("useDebounce", () => {
   });
 
   it("resets the timer when value changes quickly", () => {
-    const { result, rerender } = renderHook(
-      ({ value }) => useDebounce(value, 300),
-      { initialProps: { value: "first" } },
-    );
+    const { result, rerender } = renderHook(({ value }) => useDebounce(value, 300), {
+      initialProps: { value: "first" },
+    });
 
     rerender({ value: "second" });
     act(() => {

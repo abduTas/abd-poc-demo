@@ -1,12 +1,6 @@
 "use client";
 
-export default function RootError({
-  error,
-  reset,
-}: {
-  error: Error;
-  reset: () => void;
-}) {
+export default function RootError({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="card mx-auto max-w-xl space-y-3 p-6">
       <h2 className="text-2xl font-semibold">Application error</h2>

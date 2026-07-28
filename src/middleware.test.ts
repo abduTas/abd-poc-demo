@@ -20,9 +20,7 @@ describe("middleware", () => {
     const response = middleware(createRequest("/dashboard"));
 
     expect(response.status).toBe(307);
-    expect(response.headers.get("location")).toBe(
-      "https://example.com/login?from=%2Fdashboard",
-    );
+    expect(response.headers.get("location")).toBe("https://example.com/login?from=%2Fdashboard");
   });
 
   it("redirects unauthenticated users from nested dashboard routes", () => {

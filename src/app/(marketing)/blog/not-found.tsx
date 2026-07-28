@@ -4,12 +4,10 @@ export default function BlogNotFoundPage() {
   return (
     <main className="mx-auto flex min-h-[60vh] w-full max-w-3xl flex-col items-center justify-center px-6 py-16 text-center">
       <p className="text-sm font-medium text-muted-foreground">404</p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-        Blog post not found
-      </h1>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Blog post not found</h1>
       <p className="mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-        The article you are looking for does not exist, may have been moved, or
-        is no longer available.
+        The article you are looking for does not exist, may have been moved, or is no longer
+        available.
       </p>
       <div className="mt-8 flex items-center gap-3">
         <Link

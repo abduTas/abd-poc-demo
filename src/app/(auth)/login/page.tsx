@@ -29,8 +29,17 @@ export default function LoginPage() {
     <form onSubmit={handleSubmit} className="mx-auto max-w-md space-y-4 card p-6">
       <h1 className="text-2xl font-semibold">Login</h1>
       <p className="text-sm text-slate-500">Demo user: admin@pulseboard.dev / password123</p>
-      <input value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded border p-2" />
-      <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" className="w-full rounded border p-2" />
+      <input
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        className="w-full rounded border p-2"
+      />
+      <input
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        type="password"
+        className="w-full rounded border p-2"
+      />
       {error ? <p className="text-sm text-red-500">{error}</p> : null}
       <button className="w-full rounded bg-slate-900 py-2 text-white">Sign in</button>
     </form>

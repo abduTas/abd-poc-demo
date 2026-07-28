@@ -25,10 +25,7 @@ export function PortfolioPage() {
       <SummarySection summary={portfolio.summary} />
       <SkillsSection skillCategories={portfolio.skillCategories} />
       <ExperienceSection experience={portfolio.experience} />
-      <EducationSection
-        degree={portfolio.education.degree}
-        year={portfolio.education.year}
-      />
+      <EducationSection degree={portfolio.education.degree} year={portfolio.education.year} />
       <ContactSection
         email={portfolio.email}
         phone={portfolio.phone}

@@ -18,8 +18,8 @@ export function ContactSection({ email, phone, linkedin }: ContactSectionProps) 
               Let&apos;s build something great together
             </h2>
             <p className="mt-4 max-w-xl text-slate-400">
-              Open to tech lead roles, frontend architecture consulting, and leadership opportunities
-              on high-impact product teams.
+              Open to tech lead roles, frontend architecture consulting, and leadership
+              opportunities on high-impact product teams.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a

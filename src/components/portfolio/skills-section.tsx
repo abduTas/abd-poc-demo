@@ -7,7 +7,10 @@ type SkillsSectionProps = {
 
 export function SkillsSection({ skillCategories }: SkillsSectionProps) {
   return (
-    <section id="skills" className="scroll-mt-20 border-t border-white/5 bg-white/[0.02] px-6 py-20">
+    <section
+      id="skills"
+      className="scroll-mt-20 border-t border-white/5 bg-white/[0.02] px-6 py-20"
+    >
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Expertise"

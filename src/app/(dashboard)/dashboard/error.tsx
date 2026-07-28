@@ -1,12 +1,6 @@
 "use client";
 
-export default function DashboardError({
-  error,
-  reset,
-}: {
-  error: Error;
-  reset: () => void;
-}) {
+export default function DashboardError({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="card space-y-3 p-6">
       <h2 className="text-xl font-semibold">Dashboard failed to render</h2>

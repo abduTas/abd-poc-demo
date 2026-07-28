@@ -35,7 +35,8 @@ export function ServerActionDemo() {
           <code className="rounded bg-slate-100 px-1 py-0.5 text-xs dark:bg-slate-800">
             JSONPLACEHOLDER_BASE_URL
           </code>{" "}
-          in <code className="rounded bg-slate-100 px-1 py-0.5 text-xs dark:bg-slate-800">.env</code>.
+          in{" "}
+          <code className="rounded bg-slate-100 px-1 py-0.5 text-xs dark:bg-slate-800">.env</code>.
         </p>
       </div>
 

@@ -1,10 +1,4 @@
-import {
-  mockBack,
-  mockPrefetch,
-  mockPush,
-  mockRefresh,
-  mockReplace,
-} from "./next-navigation";
+import { mockBack, mockPrefetch, mockPush, mockRefresh, mockReplace } from "./next-navigation";
 
 export function createNavigationMock() {
   return {

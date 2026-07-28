@@ -64,15 +64,21 @@ export function DebouncedSearchDemo() {
         <h2 className="text-xl font-semibold">useDebounce + Axios + REST Countries</h2>
         <p className="mt-1 text-sm text-slate-500">
           Typing updates immediately;{" "}
-          <code className="rounded bg-slate-100 px-1 py-0.5 text-xs dark:bg-slate-800">axios.get</code>{" "}
+          <code className="rounded bg-slate-100 px-1 py-0.5 text-xs dark:bg-slate-800">
+            axios.get
+          </code>{" "}
           runs after{" "}
-          <code className="rounded bg-slate-100 px-1 py-0.5 text-xs dark:bg-slate-800">{DEBOUNCE_MS}ms</code>{" "}
+          <code className="rounded bg-slate-100 px-1 py-0.5 text-xs dark:bg-slate-800">
+            {DEBOUNCE_MS}ms
+          </code>{" "}
           of quiet input ({MIN_CHARS}+ chars). Each run passes{" "}
           <code className="rounded bg-slate-100 px-1 py-0.5 text-xs dark:bg-slate-800">
             signal: abortController.signal
           </code>
           ; cleanup calls{" "}
-          <code className="rounded bg-slate-100 px-1 py-0.5 text-xs dark:bg-slate-800">abort()</code>{" "}
+          <code className="rounded bg-slate-100 px-1 py-0.5 text-xs dark:bg-slate-800">
+            abort()
+          </code>{" "}
           so stale requests cancel (
           <code className="rounded bg-slate-100 px-1 py-0.5 text-xs dark:bg-slate-800">
             axios.isCancel

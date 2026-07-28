@@ -115,9 +115,10 @@
     if (form) form.addEventListener("submit", onSubmit);
 
     var refresh = qs("#htmlform-refresh");
-    if (refresh) refresh.addEventListener("click", function () {
-      loadProducts();
-    });
+    if (refresh)
+      refresh.addEventListener("click", function () {
+        loadProducts();
+      });
 
     loadProducts();
   }

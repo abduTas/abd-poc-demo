@@ -1,10 +1,9 @@
-import type { Metadata } from 'next';
-import Script from 'next/script';
+import type { Metadata } from "next";
+import Script from "next/script";
 
 export const metadata: Metadata = {
-  title: 'HTML form + vanilla JS',
-  description:
-    'Plain HTML form, responsive card layout, and client-side fetch to /api/products.',
+  title: "HTML form + vanilla JS",
+  description: "Plain HTML form, responsive card layout, and client-side fetch to /api/products.",
 };
 
 const HTMLFORM_CSS = `
@@ -194,114 +193,96 @@ const HTMLFORM_CSS = `
 
 export default function HtmlFormPage() {
   return (
-    <div className='htmlform-demo'>
+    <div className="htmlform-demo">
       <style dangerouslySetInnerHTML={{ __html: HTMLFORM_CSS }} />
 
       <h1>HTML form + vanilla JavaScript</h1>
-      <p className='htmlform-lead'>
-        This page uses semantic HTML only (no React state for the form). A small
-        script in <code>public/htmlform-app.js</code> calls{' '}
-        <code>GET /api/products</code> to fill the table and{' '}
-        <code>POST /api/products</code> on submit.
+      <p className="htmlform-lead">
+        This page uses semantic HTML only (no React state for the form). A small script in{" "}
+        <code>public/htmlform-app.js</code> calls <code>GET /api/products</code> to fill the table
+        and <code>POST /api/products</code> on submit.
       </p>
 
-      <div className='htmlform-grid'>
-        <article
-          role='form'
-          className='htmlform-card'
-          aria-labelledby='product-form-label'>
+      <div className="htmlform-grid">
+        <article role="form" className="htmlform-card" aria-labelledby="product-form-label">
           <h2>Create product</h2>
-          <form id='product-html-form' action='#' method='post'>
+          <form id="product-html-form" action="#" method="post">
             <fieldset>
               <legend>Product details</legend>
 
-              <div className='htmlform-field'>
-                <label htmlFor='pf-name'>Name</label>
-                <input
-                  id='pf-name'
-                  name='name'
-                  type='text'
-                  required
-                  autoComplete='off'
-                />
+              <div className="htmlform-field">
+                <label htmlFor="pf-name">Name</label>
+                <input id="pf-name" name="name" type="text" required autoComplete="off" />
               </div>
 
-              <div className='htmlform-field'>
-                <label htmlFor='pf-price'>Price (USD)</label>
+              <div className="htmlform-field">
+                <label htmlFor="pf-price">Price (USD)</label>
                 <input
-                  id='pf-price'
-                  name='price'
-                  type='number'
-                  min='1'
-                  step='1'
-                  defaultValue='49'
+                  id="pf-price"
+                  name="price"
+                  type="number"
+                  min="1"
+                  step="1"
+                  defaultValue="49"
                   required
                 />
               </div>
 
-              <div className='htmlform-field'>
-                <label htmlFor='pf-inventory'>Inventory</label>
+              <div className="htmlform-field">
+                <label htmlFor="pf-inventory">Inventory</label>
                 <input
-                  id='pf-inventory'
-                  name='inventory'
-                  type='number'
-                  min='0'
-                  step='1'
-                  defaultValue='10'
+                  id="pf-inventory"
+                  name="inventory"
+                  type="number"
+                  min="0"
+                  step="1"
+                  defaultValue="10"
                   required
                 />
               </div>
 
-              <div className='htmlform-field'>
-                <label htmlFor='pf-category'>Category</label>
-                <select
-                  id='pf-category'
-                  name='category'
-                  defaultValue='SaaS'
-                  required>
-                  <option value='SaaS'>SaaS</option>
-                  <option value='Software'>Software</option>
-                  <option value='Data'>Data</option>
+              <div className="htmlform-field">
+                <label htmlFor="pf-category">Category</label>
+                <select id="pf-category" name="category" defaultValue="SaaS" required>
+                  <option value="SaaS">SaaS</option>
+                  <option value="Software">Software</option>
+                  <option value="Data">Data</option>
                 </select>
               </div>
 
-              <div className='htmlform-actions'>
-                <button type='submit'>Submit</button>
-                <button id='htmlform-refresh' type='button'>
+              <div className="htmlform-actions">
+                <button type="submit">Submit</button>
+                <button id="htmlform-refresh" type="button">
                   Refresh table
                 </button>
               </div>
             </fieldset>
           </form>
 
-          <p
-            id='htmlform-status'
-            className='htmlform-status'
-            aria-live='polite'
-          />
+          <p id="htmlform-status" className="htmlform-status" aria-live="polite" />
         </article>
 
-        <article className='htmlform-card'>
+        <article className="htmlform-card">
           <h2>Products from API</h2>
-          <div className='htmlform-table-wrap'>
-            <table id='products-table'>
+          <div className="htmlform-table-wrap">
+            <table id="products-table">
               <thead>
                 <tr>
-                  <th scope='col'>ID</th>
-                  <th scope='col'>Name</th>
-                  <th scope='col'>Price</th>
-                  <th scope='col'>Inventory</th>
-                  <th scope='col'>Category</th>
-                  <th scope='col'>Updated</th>
+                  <th scope="col">ID</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Inventory</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Updated</th>
                 </tr>
               </thead>
-              <tbody id='products-table-body' />
+              <tbody id="products-table-body" />
             </table>
           </div>
         </article>
       </div>
 
-      <Script src='/htmlform-app.js' strategy='afterInteractive' />
+      <Script src="/htmlform-app.js" strategy="afterInteractive" />
     </div>
   );
 }

@@ -11,16 +11,16 @@ export default function InternalsPage() {
       <section className="card space-y-3 p-6">
         <h1 className="text-2xl font-semibold">Build Internals Notes</h1>
         <p>
-          `next build` compiles your app into optimized server and client outputs. Server components stay on
-          the server bundle, while client components are split into browser bundles.
+          `next build` compiles your app into optimized server and client outputs. Server components
+          stay on the server bundle, while client components are split into browser bundles.
         </p>
         <p>
-          The `.next` folder contains build artifacts: route manifests, prerendered HTML/RSC payloads,
-          client chunks, and server output needed by `next start`.
+          The `.next` folder contains build artifacts: route manifests, prerendered HTML/RSC
+          payloads, client chunks, and server output needed by `next start`.
         </p>
         <p>
-          Tree shaking removes unused exports from production bundles. Route-based code splitting means only
-          JS needed for the current route is loaded.
+          Tree shaking removes unused exports from production bundles. Route-based code splitting
+          means only JS needed for the current route is loaded.
         </p>
       </section>
     </section>

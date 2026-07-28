@@ -7,7 +7,10 @@ type EducationSectionProps = {
 
 export function EducationSection({ degree, year }: EducationSectionProps) {
   return (
-    <section id="education" className="scroll-mt-20 border-t border-white/5 bg-white/[0.02] px-6 py-20">
+    <section
+      id="education"
+      className="scroll-mt-20 border-t border-white/5 bg-white/[0.02] px-6 py-20"
+    >
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="Education" title="Academic background" />
         <div className="inline-flex items-center gap-6 rounded-2xl border border-white/5 bg-slate-900/50 px-8 py-6">
