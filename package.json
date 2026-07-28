@@ -11,7 +11,7 @@
     "format:check": "prettier --check .",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:ci": "jest --ci --coverage --maxWorkers=2",
+    "test:ci": "jest --ci --maxWorkers=2",
     "prepare": "husky"
   },
   "dependencies": {
@@ -39,6 +39,7 @@
     "eslint-config-next": "15.2.9",
     "@eslint/eslintrc": "^3",
     "husky": "^9.1.7",
-    "prettier": "^3.5.3"
+    "prettier": "^3.5.3",
+    "vercel": "^41.6.0"
   }
 }

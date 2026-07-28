@@ -8,40 +8,13 @@ on:
     branches:
       - main
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  quality:
-    name: Lint, Test & Build
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: npm
-
-      - name: Install Dependencies
-        run: npm ci
-
-      - name: Verify Code Formatting
-        run: npm run format:check
-
-      - name: Run Linter
-        run: npm run lint
-
-      - name: Run Unit Tests
-        run: npm run test:ci
-
-      - name: Build Application
-        run: npm run build
-
-  deploy:
-    name: Deploy to Vercel (Production)
-    needs: quality
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+  ci:
+    name: Lint, Test, Build & Deploy
     runs-on: ubuntu-latest
 
     env:
@@ -58,14 +31,38 @@ jobs:
           node-version: "20"
           cache: npm
 
+      - name: Restore Next.js cache
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('src/**', 'next.config.ts') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-
+
       - name: Install Dependencies
         run: npm ci
 
+      - name: Verify Code Formatting
+        run: npm run format:check
+
+      - name: Run Linter
+        run: npm run lint
+
+      - name: Run Unit Tests
+        run: npm run test:ci
+
+      - name: Build Application
+        if: github.event_name == 'pull_request'
+        run: npm run build
+
       - name: Pull Vercel Environment
+        if: github.event_name == 'push'
         run: npx vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Build Vercel Output
+        if: github.event_name == 'push'
         run: npx vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Deploy to Vercel
+        if: github.event_name == 'push'
         run: npx vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}

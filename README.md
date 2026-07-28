@@ -78,8 +78,8 @@ npm run format
 
 Workflow: [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml)
 
-- **Pull requests to `main`**: format check, lint, test, and build (no deploy).
-- **Push to `main`**: format check, lint, test, build, then production deploy to Vercel.
+- **Pull requests to `main`**: format check, lint, test, and `next build` (no deploy).
+- **Push to `main`**: format check, lint, test, then a single Vercel build + deploy (no duplicate build job).
 
 ### Required GitHub Actions secrets
 
