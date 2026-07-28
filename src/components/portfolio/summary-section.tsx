@@ -1,13 +1,10 @@
 import { SectionHeading } from "./section-heading";
-import { PortfolioPhoto } from "./portfolio-photo";
 
 type SummarySectionProps = {
   summary: string;
-  name: string;
-  photo: string;
 };
 
-export function SummarySection({ summary, name, photo }: SummarySectionProps) {
+export function SummarySection({ summary }: SummarySectionProps) {
   return (
     <section id="about" className="scroll-mt-20 border-t border-white/5 px-6 py-20">
       <div className="mx-auto max-w-6xl">
@@ -16,11 +13,7 @@ export function SummarySection({ summary, name, photo }: SummarySectionProps) {
           title="Building scalable frontends that teams love to ship"
           description="Translating business requirements into high-performance, maintainable systems."
         />
-        {/* <div className="grid gap-10 lg:grid-cols-[240px_1fr_260px] lg:gap-12">
-          <div className="hidden lg:block">
-            <PortfolioPhoto src={photo} alt={name} className="w-full" />
-          </div> */}
-
+        <div className="grid gap-8 md:grid-cols-[1fr_280px]">
           <div className="space-y-4">
             <p className="text-xl font-medium leading-relaxed text-white md:text-2xl">
               {summary.split(". ")[0]}.

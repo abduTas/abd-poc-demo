@@ -22,7 +22,7 @@ export function PortfolioPage() {
         photo={portfolio.photo}
         metrics={portfolio.metrics}
       />
-      <SummarySection summary={portfolio.summary} name={portfolio.name} photo={portfolio.photo} />
+      <SummarySection summary={portfolio.summary} />
       <SkillsSection skillCategories={portfolio.skillCategories} />
       <ExperienceSection experience={portfolio.experience} />
       <EducationSection
