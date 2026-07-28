@@ -46,6 +46,41 @@ Production-style SaaS dashboard sample that demonstrates core and advanced Next.
 - **Self-hosted**: run `npm run build && npm run start` in a Node environment.
 - Store secrets in environment variables (`process.env.*`), never in source code.
 
+## Testing
+
+Unit tests use **Jest** and **React Testing Library**.
+
+```bash
+npm run test          # run once
+npm run test:watch    # watch mode
+npm run test:ci       # CI mode with coverage
+```
+
+Test utilities live in `src/test/` (custom `render` with `QueryProvider`, mocks for `next/navigation` and `next/headers`).
+
+## CI/CD (GitHub Actions + Vercel)
+
+Workflow: [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml)
+
+- **Pull requests to `main`**: lint, test, and build (no deploy).
+- **Push to `main`**: lint, test, build, then production deploy to Vercel.
+
+### Required GitHub Actions secrets
+
+Add these under **GitHub repo → Settings → Secrets and variables → Actions**:
+
+| Secret | How to obtain |
+|---|---|
+| `VERCEL_TOKEN` | Create at [vercel.com/account/tokens](https://vercel.com/account/tokens) |
+| `VERCEL_ORG_ID` | From `.vercel/project.json` after `npx vercel link`, or Vercel project settings |
+| `VERCEL_PROJECT_ID` | Same source as `VERCEL_ORG_ID` |
+
+```bash
+cat .vercel/project.json
+```
+
+If Vercel Git integration also auto-deploys on push, disable automatic deployments in Vercel project settings to avoid duplicate deploys with the GitHub Action.
+
 ## Run locally
 
 ```bash
