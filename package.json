@@ -40,6 +40,6 @@
     "@eslint/eslintrc": "^3",
     "husky": "^9.1.7",
     "prettier": "^3.5.3",
-    "vercel": "^41.6.0"
+    "vercel": "^58.1.0"
   }
 }
