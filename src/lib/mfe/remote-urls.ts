@@ -1,10 +1,19 @@
+function isValidMfeUrl(value: string): boolean {
+  return value.startsWith("http://") || value.startsWith("https://");
+}
+
 function resolveMfeUrl(
   envValue: string | undefined,
   devDefault: string,
   prodDefault: string,
 ): string {
   const trimmed = envValue?.trim();
-  if (trimmed) return trimmed.replace(/\/$/, "");
+
+  // Vercel "Sensitive" NEXT_PUBLIC_* vars are redacted to "[SENSITIVE]" in client bundles — ignore them.
+  if (trimmed && trimmed !== "[SENSITIVE]" && isValidMfeUrl(trimmed)) {
+    return trimmed.replace(/\/$/, "");
+  }
+
   return process.env.NODE_ENV === "production" ? prodDefault : devDefault;
 }
 

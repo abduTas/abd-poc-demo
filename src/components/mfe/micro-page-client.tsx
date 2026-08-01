@@ -7,7 +7,7 @@ import type { RootState } from "@/types/mfe-store";
 import { RemoteShellLoader } from "@/components/mfe/remote-shell-loader";
 import { SharedStateDemo } from "@/components/mfe/shared-state-demo";
 import { loadViteRemoteExpose } from "@/lib/mfe/vite-remote-loader";
-import { MFE_STATE_ENTRY } from "@/lib/mfe/remote-urls";
+import { MFE_STATE_ENTRY, MFE_STATE_URL } from "@/lib/mfe/remote-urls";
 
 export function MicroPageClient() {
   const [store, setStore] = useState<Store<RootState> | null>(null);
@@ -19,7 +19,7 @@ export function MicroPageClient() {
     const timeoutId = window.setTimeout(() => {
       if (!cancelled) {
         setError(
-          `Timed out loading ${MFE_STATE_ENTRY}. Ensure abd-mfe-state is running with npm run dev.`,
+          `Timed out loading shared state remote (${MFE_STATE_URL}). Check that abd-mfe-state is deployed and NEXT_PUBLIC_MFE_STATE_URL is a plain (non-Sensitive) Vercel env var.`,
         );
       }
     }, 15_000);
@@ -48,9 +48,11 @@ export function MicroPageClient() {
         <p className="font-semibold">Shared state remote unavailable</p>
         <p className="mt-2">{error}</p>
         <p className="mt-2 text-rose-300/80">
-          Run <code className="text-rose-100">npm run dev</code> in abd-mfe-state (port 3002) and
-          abd-mfe-shell (port 3001). Vite remotes must use preview mode — plain{" "}
-          <code className="text-rose-100">vite</code> dev does not serve remoteEntry.js.
+          Production: set{" "}
+          <code className="text-rose-100">NEXT_PUBLIC_MFE_STATE_URL</code> and{" "}
+          <code className="text-rose-100">NEXT_PUBLIC_MFE_SHELL_URL</code> in Vercel as{" "}
+          <strong>plain</strong> env vars (not Sensitive), then redeploy. Local: run{" "}
+          <code className="text-rose-100">npm run dev</code> in both MFE repos.
         </p>
       </div>
     );
