@@ -31,6 +31,48 @@ Production-style SaaS dashboard sample that demonstrates core and advanced Next.
 - `AppProviders` uses React Context for app-wide session state.
 - Keep state local by default; lift to context only when distant components share it.
 - React Query handles **server-state** (API data), while Context handles lightweight app UI/session state.
+- **Microfrontends**: federated Redux store from `abd-mfe-state` via Module Federation (see below).
+
+## Microfrontends (Module Federation + Redux)
+
+Three independently deployable apps (remotes use **Vite**, host uses **Next.js**):
+
+| Repo                  | Role                                           | Stack        | Local port |
+| --------------------- | ---------------------------------------------- | ------------ | ---------- |
+| `abd-poc-demo` (this) | Host — embeds remote at `/dashboard/micro`     | Next.js      | 3000       |
+| `abd-mfe-shell`       | Remote UI — exposes `MicroShellApp`            | Vite + React | 3001       |
+| `abd-mfe-state`       | Shared Redux store — exposes `store` + `hooks` | Vite + React | 3002       |
+
+**Local dev** (start in order — use `npm run dev` in each MFE repo, not raw `vite`):
+
+```bash
+# Terminal 1 — state remote (build + preview on :3002)
+cd ../abd-mfe-state && npm run dev
+
+# Terminal 2 — shell remote (build + preview on :3001)
+cd ../abd-mfe-shell && npm run dev
+
+# Terminal 3 — host
+npm run dev
+```
+
+Set in `.env.local` (see `.env.example`):
+
+```env
+NEXT_PUBLIC_MFE_SHELL_URL=http://localhost:3001
+NEXT_PUBLIC_MFE_STATE_URL=http://localhost:3002
+```
+
+Use `npm run dev:turbo` for Turbopack without Module Federation.
+
+**Production Vercel env** (host project):
+
+```env
+NEXT_PUBLIC_MFE_SHELL_URL=https://abd-mfe-shell.vercel.app
+NEXT_PUBLIC_MFE_STATE_URL=https://abd-mfe-state.vercel.app
+```
+
+Deploy order: **state → shell → host**.
 
 ## React Query + Axios integration
 

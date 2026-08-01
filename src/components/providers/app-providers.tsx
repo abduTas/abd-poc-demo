@@ -12,7 +12,6 @@ type AppState = {
 const AppStateContext = createContext<AppState | undefined>(undefined);
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
-  // Global state is useful for data shared across many distant components.
   const [session, setSession] = useState<UserSession | null>(null);
   const value = useMemo(() => ({ session, setSession }), [session]);
   return (

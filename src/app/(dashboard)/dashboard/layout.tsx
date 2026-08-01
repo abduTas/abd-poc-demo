@@ -16,6 +16,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <Link className="block" href="/dashboard/settings">
             Settings
           </Link>
+          <Link className="block" href="/dashboard/micro">
+            Micro App
+          </Link>
         </nav>
         <div className="mt-4">
           <LogoutButton />

@@ -20,6 +20,8 @@ jobs:
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      NEXT_PUBLIC_MFE_SHELL_URL: ${{ vars.NEXT_PUBLIC_MFE_SHELL_URL }}
+      NEXT_PUBLIC_MFE_STATE_URL: ${{ vars.NEXT_PUBLIC_MFE_STATE_URL }}
 
     steps:
       - name: Checkout Code
