@@ -48,8 +48,7 @@ export function MicroPageClient() {
         <p className="font-semibold">Shared state remote unavailable</p>
         <p className="mt-2">{error}</p>
         <p className="mt-2 text-rose-300/80">
-          Production: set{" "}
-          <code className="text-rose-100">NEXT_PUBLIC_MFE_STATE_URL</code> and{" "}
+          Production: set <code className="text-rose-100">NEXT_PUBLIC_MFE_STATE_URL</code> and{" "}
           <code className="text-rose-100">NEXT_PUBLIC_MFE_SHELL_URL</code> in Vercel as{" "}
           <strong>plain</strong> env vars (not Sensitive), then redeploy. Local: run{" "}
           <code className="text-rose-100">npm run dev</code> in both MFE repos.
